@@ -1,0 +1,26 @@
+# Override for development to reduce file watching noise
+services:
+  app:
+    environment:
+      # Disable reload in development if needed
+      # RELOAD_ENABLED: "false"
+      
+      # Reduce Python buffer for immediate log output
+      PYTHONUNBUFFERED: "1"
+      
+      # Optimize file watching
+      WATCHFILES_FORCE_POLLING: "false"
+      
+    # Override command to use production mode (no file watching)
+    # Uncomment the line below to disable auto-reload completely
+    # command: ["python", "main.py"]
+    
+    # More specific volume mounts to reduce file watching scope
+    volumes:
+      - ./logs:/app/logs:z
+      # Only mount source in development - comment out for production
+      - ./src:/app/src:z
+      - ./config:/app/config:z
+      # Exclude problematic directories from the container
+      - /app/src/__pycache__
+      - /app/config/__pycache__

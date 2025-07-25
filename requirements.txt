@@ -1,0 +1,114 @@
+# Core Dependencies
+# =================
+
+# Web Framework - Updated to latest with standard dependencies
+fastapi[standard]==0.115.5    # Modern, fast web framework with all standard deps
+python-multipart==0.0.12      # Form data parsing
+
+# Database - Updated to latest stable
+sqlalchemy==2.0.41           # SQL toolkit and ORM (latest stable)
+psycopg2-binary==2.9.10      # PostgreSQL adapter (updated)
+alembic==1.14.0             # Database migrations (updated)
+
+# HTTP Client
+httpx==0.27.2               # Modern HTTP client with async support
+httpx-oauth==0.13.2         # OAuth support for httpx
+
+# Authentication & Security
+cryptography==43.0.3        # Encryption for token storage (updated)
+python-jose[cryptography]==3.3.0  # JWT tokens
+passlib[bcrypt]==1.7.4      # Password hashing
+
+# Configuration
+python-dotenv==1.0.1        # Load environment variables from .env
+pydantic==2.10.3           # Data validation (updated) 
+pydantic-settings==2.7.0   # Settings management (updated)
+
+# Caching & Task Queue
+redis==5.2.1               # Redis client for caching (updated)
+celery==5.4.0             # Distributed task queue (updated)
+flower==2.0.1             # Celery monitoring tool
+
+# Data Processing
+pandas==2.2.3             # Data analysis library (updated)
+numpy==2.2.1              # Numerical computing (updated)
+
+# Utilities
+python-dateutil==2.9.0    # Date/time utilities (updated)
+pytz==2024.2              # Timezone support (updated)
+tenacity==9.0.0           # Retry logic with exponential backoff (updated)
+click==8.1.7              # Command-line interface creation
+
+# Logging & Monitoring
+structlog==24.4.0         # Structured logging (updated)
+sentry-sdk==2.19.2        # Error tracking (updated)
+prometheus-client==0.21.1  # Metrics export (updated)
+
+# Development Tools
+# =================
+pytest==8.3.4            # Testing framework (updated)
+pytest-asyncio==0.25.0   # Async test support (updated)
+pytest-cov==6.0.0        # Coverage reporting (updated)
+black==24.10.0           # Code formatter (updated)
+flake8==7.1.1            # Linting (updated)
+mypy==1.13.0             # Type checking (updated)
+ipython==8.31.0          # Enhanced Python shell (updated)
+pre-commit==4.0.1        # Git hooks for code quality (updated)
+
+# API Documentation
+# =================
+pydantic-openapi-schema==1.5.1  # OpenAPI schema generation
+
+# Optional Dependencies
+# ====================
+# Uncomment these if you need them:
+
+# Email Support
+# sendgrid==6.11.0      # SendGrid email service
+# emails==0.6          # Email sending library
+
+# Data Export
+# xlsxwriter==3.1.9    # Excel file creation
+# reportlab==4.0.8     # PDF generation
+
+# Visualization (for advanced analytics)
+# matplotlib==3.8.2    # Plotting library
+# seaborn==0.13.0     # Statistical visualization
+# plotly==5.18.0      # Interactive visualizations
+
+# Machine Learning (for predictive analytics)
+# scikit-learn==1.3.2  # ML algorithms
+# prophet==1.1.5      # Time series forecasting
+
+# Cloud Storage (for backups)
+# boto3==1.34.14      # AWS SDK
+# google-cloud-storage==2.13.0  # Google Cloud Storage
+
+# Production Server
+# =================
+gunicorn==23.0.0         # Production WSGI server (updated)
+supervisor==4.2.5        # Process control system
+
+# Version Update Notes
+# ====================
+# - FastAPI now includes uvicorn[standard] automatically
+# - SQLAlchemy 2.0.41 includes important bug fixes and Python 3.14 support prep
+# - Updated security packages for latest vulnerability fixes
+# - Pandas 2.2.x has performance improvements
+# - All development tools updated for better Python 3.11+ support
+
+# Breaking Changes to Watch:
+# - FastAPI[standard] installation method is now preferred
+# - Some SQLAlchemy 2.0.41 changes may affect edge cases
+# - Test dependencies may need adjustment after updates
+
+# Version Pinning Notes
+# ====================
+# - Versions are pinned for reproducible builds
+# - Update regularly for security patches
+# - Test thoroughly after updates
+# - Use `pip list --outdated` to check for updates
+# - Consider using pip-tools for dependency management:
+#   pip install pip-tools
+#   pip-compile requirements.in
+#   pip-sync requirements.txt
